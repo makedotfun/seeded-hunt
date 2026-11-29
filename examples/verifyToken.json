@@ -1,0 +1,58 @@
+{
+  "fn": "verifyToken",
+  "calls": [
+    {
+      "args": [
+        "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhbGljZSIsImV4cCI6MTgwMDAwMDAwMH0.oCn63kTU_mYfO3-1sjKP9rc_0nfOwlNkUigbqdeN8zs",
+        "secret",
+        1700000000
+      ],
+      "outcome": {
+        "ok": {
+          "exp": 1800000000,
+          "sub": "alice"
+        }
+      }
+    },
+    {
+      "args": [
+        "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhbGljZSIsImV4cCI6MTgwMDAwMDAwMH0.oCn63kTU_mYfO3-1sjKP9rc_0nfOwlNkUigbqdeN8zs",
+        "wrong",
+        1700000000
+      ],
+      "outcome": {
+        "error": "TokenInvalid"
+      }
+    },
+    {
+      "args": [
+        "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjYXJvbCIsImV4cCI6MTYwMDAwMDAwMH0.Tp49AR9nzrHKRqcsxJo03Z2R3p4XTR5PFIy9vDS0JRQ",
+        "secret",
+        1700000000
+      ],
+      "outcome": {
+        "error": "TokenExpired"
+      }
+    },
+    {
+      "args": [
+        "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJkYXZlIiwibmJmIjoxODAwMDAwMDAwfQ.FY6ZlD3quEBcc0Vnx7S_o_c2_19FqHj-mEH4PcZPArA",
+        "secret",
+        1700000000
+      ],
+      "outcome": {
+        "error": "TokenNotYetValid"
+      }
+    },
+    {
+      "args": [
+        "abc",
+        "secret",
+        0
+      ],
+      "outcome": {
+        "error": "TokenInvalid"
+      }
+    }
+  ]
+}

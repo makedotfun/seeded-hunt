@@ -1,0 +1,93 @@
+{
+  "fn": "matchRoute",
+  "calls": [
+    {
+      "args": [
+        [
+          {
+            "method": "GET",
+            "pattern": "/admin/*",
+            "role": "admin"
+          },
+          {
+            "method": "*",
+            "pattern": "/users/:id",
+            "role": "user"
+          },
+          {
+            "method": "*",
+            "pattern": "/*",
+            "role": "public"
+          }
+        ],
+        "GET",
+        "/admin/settings"
+      ],
+      "outcome": {
+        "ok": "admin"
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "method": "GET",
+            "pattern": "/admin/*",
+            "role": "admin"
+          },
+          {
+            "method": "*",
+            "pattern": "/users/:id",
+            "role": "user"
+          },
+          {
+            "method": "*",
+            "pattern": "/*",
+            "role": "public"
+          }
+        ],
+        "POST",
+        "/users/42?tab=1"
+      ],
+      "outcome": {
+        "ok": "user"
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "method": "GET",
+            "pattern": "/admin/*",
+            "role": "admin"
+          },
+          {
+            "method": "*",
+            "pattern": "/users/:id",
+            "role": "user"
+          },
+          {
+            "method": "*",
+            "pattern": "/*",
+            "role": "public"
+          }
+        ],
+        "GET",
+        "/about"
+      ],
+      "outcome": {
+        "ok": "public"
+      }
+    },
+    {
+      "args": [
+        [],
+        "GET",
+        "/"
+      ],
+      "outcome": {
+        "ok": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "fn": "isSafeRedirect",
+  "calls": [
+    {
+      "args": [
+        "/account/settings",
+        []
+      ],
+      "outcome": {
+        "ok": true
+      }
+    },
+    {
+      "args": [
+        "https://APP.example/next?x=1",
+        [
+          "app.example"
+        ]
+      ],
+      "outcome": {
+        "ok": true
+      }
+    },
+    {
+      "args": [
+        "https://evil.example/",
+        [
+          "app.example"
+        ]
+      ],
+      "outcome": {
+        "ok": false
+      }
+    },
+    {
+      "args": [
+        "/\\evil.example",
+        []
+      ],
+      "outcome": {
+        "ok": false
+      }
+    },
+    {
+      "args": [
+        "javascript:alert(1)",
+        [
+          "app.example"
+        ]
+      ],
+      "outcome": {
+        "ok": false
+      }
+    }
+  ]
+}

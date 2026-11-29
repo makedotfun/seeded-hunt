@@ -1,0 +1,69 @@
+{
+  "fn": "isPrivateAddress",
+  "calls": [
+    {
+      "args": [
+        "10.1.2.3"
+      ],
+      "outcome": {
+        "ok": true
+      }
+    },
+    {
+      "args": [
+        "8.8.8.8"
+      ],
+      "outcome": {
+        "ok": false
+      }
+    },
+    {
+      "args": [
+        "LOCALHOST"
+      ],
+      "outcome": {
+        "ok": true
+      }
+    },
+    {
+      "args": [
+        "fe80::1%eth0"
+      ],
+      "outcome": {
+        "ok": true
+      }
+    },
+    {
+      "args": [
+        "2001:db8::1"
+      ],
+      "outcome": {
+        "ok": false
+      }
+    },
+    {
+      "args": [
+        "127.1"
+      ],
+      "outcome": {
+        "ok": true
+      }
+    },
+    {
+      "args": [
+        "172.16.0.1"
+      ],
+      "outcome": {
+        "ok": true
+      }
+    },
+    {
+      "args": [
+        "example.com"
+      ],
+      "outcome": {
+        "ok": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "fn": "parseAmount",
+  "calls": [
+    {
+      "args": [
+        "12.34"
+      ],
+      "outcome": {
+        "ok": 1234
+      }
+    },
+    {
+      "args": [
+        "-0.5"
+      ],
+      "outcome": {
+        "ok": -50
+      }
+    },
+    {
+      "args": [
+        "0"
+      ],
+      "outcome": {
+        "ok": 0
+      }
+    },
+    {
+      "args": [
+        "1,000"
+      ],
+      "outcome": {
+        "error": "AmountInvalid"
+      }
+    },
+    {
+      "args": [
+        "007"
+      ],
+      "outcome": {
+        "error": "AmountInvalid"
+      }
+    },
+    {
+      "args": [
+        12
+      ],
+      "outcome": {
+        "error": "TypeError"
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "fn": "shellQuote",
+  "calls": [
+    {
+      "args": [
+        "hello"
+      ],
+      "outcome": {
+        "ok": "hello"
+      }
+    },
+    {
+      "args": [
+        "two words"
+      ],
+      "outcome": {
+        "ok": "'two words'"
+      }
+    },
+    {
+      "args": [
+        ""
+      ],
+      "outcome": {
+        "ok": "''"
+      }
+    },
+    {
+      "args": [
+        "a\nb"
+      ],
+      "outcome": {
+        "ok": "'a\nb'"
+      }
+    },
+    {
+      "args": [
+        "a\u0000b"
+      ],
+      "outcome": {
+        "error": "RangeError"
+      }
+    }
+  ]
+}

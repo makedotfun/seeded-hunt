@@ -1,0 +1,58 @@
+{
+  "fn": "setCookie",
+  "calls": [
+    {
+      "args": [
+        "sid",
+        "abc123",
+        {
+          "httpOnly": true
+        }
+      ],
+      "outcome": {
+        "ok": "sid=abc123; Path=/; Secure; HttpOnly; SameSite=Lax"
+      }
+    },
+    {
+      "args": [
+        "theme",
+        "dark mode",
+        {
+          "path": "/app",
+          "maxAge": 3600,
+          "httpOnly": false,
+          "sameSite": "strict"
+        }
+      ],
+      "outcome": {
+        "ok": "theme=dark%20mode; Path=/app; Max-Age=3600; Secure; SameSite=Strict"
+      }
+    },
+    {
+      "args": [
+        "bad name",
+        "x",
+        {
+          "httpOnly": true
+        }
+      ],
+      "outcome": {
+        "error": "CookieInvalid"
+      }
+    },
+    {
+      "args": [
+        "x",
+        "y",
+        {
+          "sameSite": "None",
+          "secure": false,
+          "httpOnly": true
+        }
+      ],
+      "outcome": {
+        "error": "CookieInvalid"
+      }
+    }
+  ]
+}

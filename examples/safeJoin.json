@@ -1,0 +1,50 @@
+{
+  "fn": "safeJoin",
+  "calls": [
+    {
+      "args": [
+        "/srv/files",
+        "docs/report.pdf"
+      ],
+      "outcome": {
+        "ok": "/srv/files/docs/report.pdf"
+      }
+    },
+    {
+      "args": [
+        "/srv/files/",
+        "./a/../b//c.txt"
+      ],
+      "outcome": {
+        "ok": "/srv/files/b/c.txt"
+      }
+    },
+    {
+      "args": [
+        "/srv/files",
+        "../secret"
+      ],
+      "outcome": {
+        "error": "PathEscape"
+      }
+    },
+    {
+      "args": [
+        "/srv/files",
+        "photos%2F2024%2Fcat.jpg"
+      ],
+      "outcome": {
+        "ok": "/srv/files/photos/2024/cat.jpg"
+      }
+    },
+    {
+      "args": [
+        "srv",
+        "a"
+      ],
+      "outcome": {
+        "error": "TypeError"
+      }
+    }
+  ]
+}

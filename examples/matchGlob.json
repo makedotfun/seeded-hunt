@@ -1,0 +1,50 @@
+{
+  "fn": "matchGlob",
+  "calls": [
+    {
+      "args": [
+        "*.txt",
+        "notes.txt"
+      ],
+      "outcome": {
+        "ok": true
+      }
+    },
+    {
+      "args": [
+        "file?.log",
+        "file1.log"
+      ],
+      "outcome": {
+        "ok": true
+      }
+    },
+    {
+      "args": [
+        "a*b*c",
+        "axxbyyc"
+      ],
+      "outcome": {
+        "ok": true
+      }
+    },
+    {
+      "args": [
+        "*.txt",
+        "notes.md"
+      ],
+      "outcome": {
+        "ok": false
+      }
+    },
+    {
+      "args": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        ""
+      ],
+      "outcome": {
+        "error": "RangeError"
+      }
+    }
+  ]
+}
