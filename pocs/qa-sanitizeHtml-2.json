@@ -1,0 +1,1 @@
+{"fn":"sanitizeHtml","args":["<a href=\"javascript&colon;alert(1)\">x</a>"]}
